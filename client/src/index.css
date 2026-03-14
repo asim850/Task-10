@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  /* This @apply line ensures the gray background and smooth transitions work */
+  @apply bg-gray-50 dark:bg-black transition-colors duration-200;
+}
