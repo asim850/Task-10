@@ -4,7 +4,7 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 const SpendingTrend = ({ transactions }) => {
   const data = transactions
     .filter(t => t.type === 'expense')
-    .slice(-7) // Show last 7 expenses
+    .slice(-7)
     .map(t => ({
       date: new Date(t.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }),
       amount: t.amount

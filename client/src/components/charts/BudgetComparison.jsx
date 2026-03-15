@@ -7,11 +7,9 @@ const BudgetComparison = () => {
   const budgets = useTransactionStore((state) => state.budgets);
 
   const chartData = useMemo(() => {
-    // 1. Get current month and year
     const currentMonth = new Date().getMonth() + 1;
     const currentYear = new Date().getFullYear();
 
-    // 2. Map through budgets to calculate actual spending per category
     return budgets.map(budget => {
       const actualSpending = transactions
         .filter(t => 
@@ -25,7 +23,6 @@ const BudgetComparison = () => {
         category: budget.category,
         budget: budget.limit,
         actual: actualSpending,
-        // Calculate if we are over budget
         isOver: actualSpending > budget.limit
       };
     });

@@ -9,10 +9,8 @@ const TransactionList = () => {
   const exportToCSV = () => {
     if (transactions.length === 0) return;
 
-    // 1. Define CSV headers
     const headers = ['Date', 'Category', 'Description', 'Type', 'Amount'];
-    
-    // 2. Format the rows
+
     const rows = transactions.map(t => [
       new Date(t.date).toLocaleDateString(),
       t.category,
@@ -21,13 +19,11 @@ const TransactionList = () => {
       t.amount
     ]);
 
-    // 3. Combine into a single string
     const csvContent = [
       headers.join(','),
       ...rows.map(row => row.join(','))
     ].join('\n');
 
-    // 4. Create a download link and click it programmatically
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

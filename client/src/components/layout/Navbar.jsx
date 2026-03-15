@@ -5,7 +5,6 @@ import { Sun, Moon, LayoutDashboard } from 'lucide-react';
 const Navbar = () => {
   const { darkMode, toggleDarkMode } = useTransactionStore();
 
-  // Initialize the dark class on load based on saved preference
   useEffect(() => {
     if (darkMode) {
       document.documentElement.classList.add('dark');
@@ -29,7 +28,6 @@ const Navbar = () => {
             </span>
           </div>
 
-          {/* Controls */}
           <div className="flex items-center gap-4">
             <button
               onClick={toggleDarkMode}

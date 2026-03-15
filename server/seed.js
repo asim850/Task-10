@@ -2,9 +2,6 @@ import { v4 as uuidv4 } from 'uuid';
 import { insertTransaction, upsertBudget } from './db.js';
 
 function main() {
-  // Clear existing data
-  // Note: Since we're using SQLite, we can delete all rows
-  // But for simplicity, we'll just insert new data assuming it's empty
 
   const transactions = [
     { description: 'Freelance Project', amount: 2500, category: null, type: 'income', date: new Date() },

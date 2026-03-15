@@ -1,9 +1,7 @@
 import React from 'react';
-// client/src/components/dashboard/BudgetCard.jsx
 const BudgetCard = ({ category, spent, limit }) => {
   const percentage = Math.min((spent / limit) * 100, 100);
-  
-  // Dynamic color logic (Feature 3.2)
+
   const getProgressColor = () => {
     if (percentage >= 90) return 'bg-red-500';
     if (percentage >= 75) return 'bg-amber-500';

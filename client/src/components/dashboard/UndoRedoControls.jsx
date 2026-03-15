@@ -7,12 +7,7 @@ export const useTransactionStore = create(
     transactions: [],
     budgets: [],
     
-    // Actions
-    setTransactions: (data) => set({ transactions: data }),
-    
-    addTransaction: (transaction) => 
-      set((state) => ({ 
-        transactions: [transaction, ...state.transactions] 
+
       })),
       
     deleteTransaction: (id) => 
@@ -22,7 +17,6 @@ export const useTransactionStore = create(
 
     setBudgets: (data) => set({ budgets: data }),
   }), {
-    // Only track transactions for undo/redo to save memory
     partialize: (state) => ({ transactions: state.transactions }),
   })
 );

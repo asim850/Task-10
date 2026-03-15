@@ -8,10 +8,8 @@ const __dirname = path.dirname(__filename);
 const dbPath = path.join(__dirname, 'database.db');
 const db = new Database(dbPath);
 
-// Enable foreign keys
 db.pragma('foreign_keys = ON');
 
-// Create tables
 db.exec(`
   CREATE TABLE IF NOT EXISTS transactions (
     id TEXT PRIMARY KEY,
@@ -31,7 +29,6 @@ db.exec(`
   );
 `);
 
-// Prepared statements
 const insertTransaction = db.prepare(`
   INSERT INTO transactions (id, amount, category, description, date, type)
   VALUES (?, ?, ?, ?, ?, ?)

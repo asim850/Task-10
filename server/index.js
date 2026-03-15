@@ -4,19 +4,14 @@ import dotenv from 'dotenv';
 import { v4 as uuidv4 } from 'uuid';
 import { insertTransaction, getTransactions, deleteTransaction, upsertBudget, getBudgets } from './db.js';
 
-// Load environment variables early
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// --- TRANSACTION ROUTES ---
-
-// 1. Get all transactions (with category/date filtering)
 app.get('/api/transactions', async (req, res) => {
   const { category, startDate, endDate } = req.query;
   try {
@@ -35,7 +30,6 @@ app.get('/api/transactions', async (req, res) => {
   }
 });
 
-// 2. Add transaction
 app.post('/api/transactions', async (req, res) => {
   const { amount, category, description, date, type } = req.body;
   
@@ -65,7 +59,6 @@ app.post('/api/transactions', async (req, res) => {
   }
 });
 
-// 3. Delete transaction
 app.delete('/api/transactions/:id', async (req, res) => {
   try {
     const result = deleteTransaction.run(req.params.id);
@@ -78,9 +71,6 @@ app.delete('/api/transactions/:id', async (req, res) => {
   }
 });
 
-// --- BUDGET ROUTES ---
-
-// 1. Set/Update a budget
 app.post('/api/budgets', async (req, res) => {
   const { category, limit, month, year } = req.body;
   try {
@@ -104,7 +94,6 @@ app.post('/api/budgets', async (req, res) => {
   }
 });
 
-// 2. Get all budgets
 app.get('/api/budgets', async (req, res) => {
   try {
     const budgets = getBudgets.all();

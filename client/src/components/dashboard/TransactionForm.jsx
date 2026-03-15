@@ -18,7 +18,7 @@ const TransactionForm = () => {
     if (!formData.amount) return;
 
     const newTransaction = {
-      id: crypto.randomUUID(), // Generates a local ID
+      id: crypto.randomUUID(),
       amount: parseFloat(formData.amount),
       ...(formData.type !== 'income' && { category: formData.category }),
       description: formData.description,
@@ -27,8 +27,7 @@ const TransactionForm = () => {
     };
 
     addTransaction(newTransaction);
-    
-    // Reset inputs
+
     setFormData({ ...formData, amount: '', description: '' });
   };
 
@@ -37,7 +36,6 @@ const TransactionForm = () => {
       <h2 className="text-lg font-bold mb-4 text-gray-800 dark:text-gray-100">New Transaction</h2>
       
       <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Toggle Type */}
         <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
           <button
             type="button"

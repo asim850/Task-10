@@ -9,7 +9,6 @@ export const useTransactionStore = create(
       transactions: [],
       budgets: [],
 
-      // Fetch transactions from server
       fetchTransactions: async () => {
         try {
           const response = await fetch(`${API_BASE}/transactions`);
@@ -22,7 +21,6 @@ export const useTransactionStore = create(
         }
       },
 
-      // Fetch budgets from server
       fetchBudgets: async () => {
         try {
           const response = await fetch(`${API_BASE}/budgets`);
@@ -35,7 +33,6 @@ export const useTransactionStore = create(
         }
       },
 
-      // --- TRANSACTION ACTIONS ---
       addTransaction: async (transaction) => {
         try {
           const response = await fetch(`${API_BASE}/transactions`, {
@@ -45,28 +42,26 @@ export const useTransactionStore = create(
           });
           if (response.ok) {
             const newTransaction = await response.json();
-            set((state) => ({ 
-              transactions: [newTransaction, ...state.transactions] 
+            set((state) => ({
+              transactions: [newTransaction, ...state.transactions]
             }));
           }
         } catch (error) {
           console.error('Failed to add transaction:', error);
-          // Fallback to local state
-          set((state) => ({ 
-            transactions: [transaction, ...state.transactions] 
+          set((state) => ({
+            transactions: [transaction, ...state.transactions]
           }));
         }
       },
-        darkMode: false,
-toggleDarkMode: () => set((state) => {
-  const newMode = !state.darkMode;
-  // Apply the class to the <html> tag so Tailwind can see it
-  if (newMode) {
-    document.documentElement.classList.add('dark');
-  } else {
-    document.documentElement.classList.remove('dark');
-  }
-  return { darkMode: newMode };
+      darkMode: false,
+      toggleDarkMode: () => set((state) => {
+        const newMode = !state.darkMode;
+        if (newMode) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+        return { darkMode: newMode };
 }),
       deleteTransaction: async (id) => {
         try {
@@ -80,14 +75,12 @@ toggleDarkMode: () => set((state) => {
           }
         } catch (error) {
           console.error('Failed to delete transaction:', error);
-          // Fallback to local state
-          set((state) => ({ 
-            transactions: state.transactions.filter((t) => t.id !== id) 
+          set((state) => ({
+            transactions: state.transactions.filter((t) => t.id !== id)
           }));
         }
       },
 
-      // --- BUDGET ACTIONS ---
       updateBudget: async (newBudget) => {
         try {
           const response = await fetch(`${API_BASE}/budgets`, {
@@ -111,7 +104,7 @@ toggleDarkMode: () => set((state) => {
           }
         } catch (error) {
           console.error('Failed to update budget:', error);
-          // Fallback to local state
+
           set((state) => {
             const exists = state.budgets.find(b => b.category === newBudget.category);
             if (exists) {
@@ -126,13 +119,11 @@ toggleDarkMode: () => set((state) => {
         }
       },
 
-      // Initialize data from server
       initialize: async () => {
         await get().fetchTransactions();
         await get().fetchBudgets();
       },
 
-      // --- CALCULATIONS FOR DASHBOARD ---
       getTotals: () => {
         const { transactions } = get();
         const income = transactions

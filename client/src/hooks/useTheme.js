@@ -1,4 +1,3 @@
-// client/src/hooks/useTheme.js
 import { useEffect, useState } from 'react';
 
 export function useTheme() {

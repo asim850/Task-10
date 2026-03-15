@@ -3,7 +3,6 @@ import { useTransactionStore } from '../../store/useTransactionStore';
 import { Wallet, ArrowUpCircle, ArrowDownCircle, TrendingUp } from 'lucide-react';
 
 const StatsGrid = () => {
-  // Pull the calculation helper from our store
   const { totalIncome, totalExpenses, balance } = useTransactionStore((state) => state.getTotals());
 
   const stats = [
